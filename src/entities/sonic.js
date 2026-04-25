@@ -2,7 +2,7 @@ import k from "../kaplayCtx";
 
 export function makeSonic(pos) {
   const sonic = k.add([
-    k.sprite("sonic", { anim: "run" }),
+    k.sprite("sonic", { anim: "idle" }),
     k.scale(4),
     k.area(),
     k.anchor("center"),
@@ -10,10 +10,33 @@ export function makeSonic(pos) {
     k.body({ jumpForce: 1700 }),
     {
       ringCollectUI: null,
+      isRunning: false,
+      lastAnim: null,
+      setAnim(name) {
+        if (this.lastAnim !== name) {
+          this.play(name);
+          this.lastAnim = name;
+        }
+      },
       setControls() {
+        // Use onButtonDown and onButtonRelease for "run"
+        k.onButtonDown("run", () => {
+          this.isRunning = true;
+          if (this.isGrounded()) {
+            this.setAnim("run");
+          }
+        });
+
+        k.onButtonRelease("run", () => {
+          this.isRunning = false;
+          if (this.isGrounded()) {
+            this.setAnim("idle");
+          }
+        });
+
         k.onButtonPress("jump", () => {
           if (this.isGrounded()) {
-            this.play("jump");
+            this.setAnim("jump");
             this.jump();
             k.play("jump", { volume: 0.5 });
           }
@@ -21,7 +44,11 @@ export function makeSonic(pos) {
       },
       setEvents() {
         this.onGround(() => {
-          this.play("run");
+          if (this.isRunning) {
+            this.setAnim("run");
+          } else {
+            this.setAnim("idle");
+          }
         });
       },
     },

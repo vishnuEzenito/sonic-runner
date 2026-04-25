@@ -21,19 +21,26 @@ export default function mainMenu() {
     k.add([k.sprite("platforms"), k.pos(384, 450), k.scale(4)]),
   ];
 
+    k.add([
+    k.text("Menteve's", { font: "mania", size: 30 }),
+    k.anchor("center"),
+    k.pos(k.center().x, 100),
+  ]);
+
   k.add([
-    k.text("SONIC RING RUN", { font: "mania", size: 96 }),
+    k.text("SONIC MIND RUN", { font: "mania", size: 96 }),
     k.anchor("center"),
     k.pos(k.center().x, 200),
   ]);
 
   k.add([
-    k.text("Press Space/Click/Touch to Play", { font: "mania", size: 32 }),
+    k.text("Tap Trackpad to Play", { font: "mania", size: 32 }),
     k.anchor("center"),
     k.pos(k.center().x, k.center().y - 200),
   ]);
 
-  makeSonic(k.vec2(200, 745));
+  // Update Sonic's x position from 200 to 400
+  makeSonic(k.vec2(400, 745));
   const gameSpeed = 4000;
   k.onUpdate(() => {
     if (bgPieces[1].pos.x < 0) {

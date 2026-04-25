@@ -8,9 +8,12 @@ const k = kaplay({
   global: false,
   buttons: {
     jump: {
-      keyboard: ["space"],
+      keyboard: ["j"],
       mouse: "left",
     },
+    run: {
+      keyboard: ["space"],
+    }
   },
   touchToMouse: true,
   debug: false,

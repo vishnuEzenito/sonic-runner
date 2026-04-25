@@ -5,14 +5,14 @@ export default function disclaimer() {
     k.text(
       `
         Sonic is owned by SEGA.
-        This is a fangame made by JSLegendDev using assets from Sonic Mania
+        This is a fangame made using assets from Sonic Mania for Menteve's MYND 
       `,
       { font: "mania", size: 32 }
     ),
   ]);
 
   k.add([
-    k.text("Press Space/Click/Touch to Start The Game", {
+    k.text("Tap Trackpad to Start The Game", {
       font: "mania",
       size: 64,
     }),

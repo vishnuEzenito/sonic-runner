@@ -78,7 +78,7 @@ export default function gameover(citySfx) {
 
   k.wait(1, () => {
     k.add([
-      k.text("Press Space/Click/Touch to Play Again", {
+      k.text("Tap Trackpad to Play Again", {
         font: "mania",
         size: 64,
       }),
